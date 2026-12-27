@@ -1787,23 +1787,35 @@ html[data-theme="dark"] .entrance__caption {
 }
 
 .entrance__hint {
-  font-size: clamp(0.86rem, 2vw, 0.98rem);
+  position: absolute;
+  inset-block-end: clamp(22px, 4.5vh, 44px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  white-space: nowrap;
+  font-size: clamp(0.72rem, 1.5vw, 0.80rem);
   color: var(--ink-300);
-  padding: 7px 18px;
+  padding: 5px 14px;
   border-radius: 999px;
-  border: 1px solid var(--gold-line-strong);
+  border: 1px solid var(--gold-line);
   background: var(--surface-pill);
   margin: 0;
   animation: hintPulse 2.2s ease-in-out infinite;
+  transition: opacity 380ms ease;
 }
 
 @keyframes hintPulse {
-  0%, 100% { opacity: 0.72; transform: translateY(0); }
-  50% { opacity: 1; transform: translateY(-2px); }
+  0%, 100% { opacity: 0.68; transform: translate(-50%, 0); }
+  50% { opacity: 0.96; transform: translate(-50%, -2px); }
 }
 
 .entrance.is-cut {
   pointer-events: none;
+}
+
+.entrance.is-cut .entrance__hint {
+  opacity: 0;
+  animation: none;
 }
 
 .entrance.is-cut .entrance__rope--left {
@@ -2346,8 +2358,8 @@ html[data-theme="dark"] .entrance__caption {
     </div>
 
     <h2 class="entrance__caption">قُصَّ الشَّرِيطَ وَشَارِكْنَا فَرْحَتَنَا ✨</h2>
-    <p class="entrance__hint">حرّك المؤشّر أو اضغط لفتح الدعوة</p>
   </div>
+  <p class="entrance__hint">حرّك المؤشّر أو اضغط لفتح الدعوة</p>
 </div>
 
 <script>
