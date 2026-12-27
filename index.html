@@ -1632,9 +1632,9 @@ html[data-theme="dark"] .entrance__panel {
   position: absolute;
   top: 0;
   height: 100%;
-  width: calc(50% - clamp(56px, 12.5vw, 76px));
+  width: calc(50% - clamp(62px, 13.5vw, 82px));
   overflow: visible;
-  filter: drop-shadow(0 6px 14px rgba(180, 130, 40, 0.35));
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
   transition: transform 820ms cubic-bezier(0.32, 0, 0.67, 0.2), opacity 620ms ease;
 }
 
@@ -1687,48 +1687,71 @@ html[data-theme="dark"] .entrance__center {
 
 .entrance__ring-wrap {
   position: relative;
-  width: clamp(132px, 28vw, 174px);
-  height: clamp(138px, 29vw, 182px);
+  width: clamp(144px, 30vw, 188px);
+  height: clamp(150px, 31vw, 196px);
   display: grid;
   place-items: center;
-  animation: ringFloat 3.4s ease-in-out infinite;
+  perspective: 720px;
+  transform-style: preserve-3d;
+  animation: ringFloat3D 4.6s ease-in-out infinite;
 }
 
-@keyframes ringFloat {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-6px) scale(1.03); }
+@keyframes ringFloat3D {
+  0%, 100% {
+    transform: translateY(0) rotateY(-12deg) rotateX(6deg) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) rotateY(12deg) rotateX(-4deg) scale(1.04);
+  }
 }
 
 .entrance__ring-glow {
   position: absolute;
-  inset: -14px;
+  inset: -18px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(224, 180, 86, 0.45) 0%, rgba(216, 128, 152, 0.18) 48%, transparent 72%);
-  animation: ringGlowPulse 2.6s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(242, 198, 96, 0.52) 0%, rgba(190, 224, 255, 0.16) 44%, rgba(216, 128, 152, 0.16) 62%, transparent 74%);
+  animation: ringGlowPulse 2.8s ease-in-out infinite;
 }
 
 @keyframes ringGlowPulse {
-  0%, 100% { transform: scale(0.92); opacity: 0.72; }
-  50% { transform: scale(1.12); opacity: 1; }
+  0%, 100% { transform: scale(0.92); opacity: 0.75; }
+  50% { transform: scale(1.14); opacity: 1; }
 }
 
 .entrance__ring {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 6px 20px rgba(184, 134, 42, 0.42));
+  filter:
+    drop-shadow(0 14px 20px rgba(0, 0, 0, 0.52))
+    drop-shadow(0 4px 18px rgba(232, 184, 72, 0.45));
+}
+
+.ring-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringSparkleTwinkle 2.4s ease-in-out infinite;
+}
+.ring-sparkle--2 { animation-delay: 0.8s; animation-duration: 2.9s; }
+.ring-sparkle--3 { animation-delay: 1.4s; animation-duration: 2.2s; }
+
+@keyframes ringSparkleTwinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.18) rotate(12deg); }
 }
 
 .entrance__monogram {
   position: absolute;
-  top: 64.5%;
+  top: 63.5%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) translateZ(18px);
   font-family: var(--font-display);
-  font-size: clamp(1.08rem, 2.7vw, 1.4rem);
+  font-size: clamp(1.12rem, 2.8vw, 1.48rem);
   font-weight: 700;
   white-space: nowrap;
   color: var(--gold-100);
-  text-shadow: 0 0 12px rgba(255, 236, 184, 0.75);
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.55),
+    0 0 14px rgba(255, 236, 184, 0.82);
 }
 
 html[data-theme="dark"] .entrance__monogram {
@@ -1919,7 +1942,7 @@ html[data-theme="dark"] .entrance__caption {
     <!-- ── STOP 2: The Countdown ─────────────────────────────────────── -->
     <section class="stop" id="countdown" data-stop="2" aria-labelledby="countdown-heading">
       <div class="stop__inner">
-        <h2 class="section-heading" id="countdown-heading" tabindex="-1" data-anim style="--d:0">فاضل على الفرح</h2>
+        <h2 class="section-heading" id="countdown-heading" tabindex="-1" data-anim style="--d:0">فاضل على فرحتنا</h2>
         <span class="sr-only">الفرح يوم السبت ١٦ يناير ٢٠٢٧</span>
         <div class="countdown-grid" id="countdown-grid" aria-live="off" aria-hidden="true">
           <div class="countdown-cell" data-anim style="--d:1">
@@ -2050,131 +2073,261 @@ html[data-theme="dark"] .entrance__caption {
   </div>
   <div class="entrance__seam" aria-hidden="true"></div>
 
-  <!-- Two realistic braided golden silk ropes draping with slack from both sides to the ring -->
+  <!-- Two 3D braided golden silk ropes draping from both sides to the ring -->
   <div class="entrance__ribbons" aria-hidden="true">
-    <svg class="entrance__rope entrance__rope--left" viewBox="0 0 500 140" preserveAspectRatio="none">
+    <svg class="entrance__rope entrance__rope--left" viewBox="0 0 500 156" preserveAspectRatio="none">
       <defs>
-        <linearGradient id="ropeGoldL" x1="0" y1="0" x2="500" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#8b6015"/>
-          <stop offset="28%" stop-color="#e8c160"/>
-          <stop offset="56%" stop-color="#fff0b8"/>
-          <stop offset="82%" stop-color="#c6932c"/>
-          <stop offset="100%" stop-color="#7c5410"/>
+        <linearGradient id="ropeCylL" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8d6"/>
+          <stop offset="22%" stop-color="#f0c866"/>
+          <stop offset="52%" stop-color="#b98322"/>
+          <stop offset="80%" stop-color="#6b450a"/>
+          <stop offset="100%" stop-color="#3c2605"/>
         </linearGradient>
-        <linearGradient id="ropeDarkL" x1="0" y1="0" x2="500" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#5d3f0c"/>
-          <stop offset="50%" stop-color="#8e6318"/>
-          <stop offset="100%" stop-color="#4e3408"/>
+        <linearGradient id="ropeGoldL" x1="0" y1="0" x2="500" y2="55" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#6f490c"/>
+          <stop offset="20%" stop-color="#d4a23c"/>
+          <stop offset="44%" stop-color="#fff3c2"/>
+          <stop offset="68%" stop-color="#e2b44e"/>
+          <stop offset="88%" stop-color="#9e6e18"/>
+          <stop offset="100%" stop-color="#5d3c09"/>
         </linearGradient>
+        <linearGradient id="ropeDarkL" x1="0" y1="0" x2="500" y2="55" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#3d2704"/>
+          <stop offset="50%" stop-color="#754f10"/>
+          <stop offset="100%" stop-color="#382303"/>
+        </linearGradient>
+        <radialGradient id="knotOrbL" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fffbe0"/>
+          <stop offset="28%" stop-color="#f3ce6c"/>
+          <stop offset="64%" stop-color="#aa761b"/>
+          <stop offset="100%" stop-color="#4e3206"/>
+        </radialGradient>
+        <filter id="ropeShadowL" x="-5%" y="-25%" width="110%" height="170%">
+          <feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#000000" flood-opacity="0.58"/>
+        </filter>
       </defs>
-      <!-- Upper slack braided rope -->
-      <path d="M-8 16 Q 230 96 492 48" stroke="rgba(0,0,0,0.34)" stroke-width="14" stroke-linecap="round" fill="none" transform="translate(0,5)"/>
-      <path d="M-8 16 Q 230 96 492 48" stroke="url(#ropeGoldL)" stroke-width="10.5" stroke-linecap="round" fill="none"/>
-      <path d="M-8 16 Q 230 96 492 48" stroke="url(#ropeDarkL)" stroke-width="9" stroke-dasharray="6 7" stroke-linecap="round" fill="none" opacity="0.72"/>
-      <path d="M-8 16 Q 230 96 492 48" stroke="#fff7d6" stroke-width="3.2" stroke-dasharray="5 9" stroke-dashoffset="4" stroke-linecap="round" fill="none" opacity="0.82"/>
-      <!-- Lower slightly looser braided rope -->
-      <path d="M-8 44 Q 245 128 492 66" stroke="rgba(0,0,0,0.28)" stroke-width="11" stroke-linecap="round" fill="none" transform="translate(0,5)"/>
-      <path d="M-8 44 Q 245 128 492 66" stroke="url(#ropeGoldL)" stroke-width="7.8" stroke-linecap="round" fill="none"/>
-      <path d="M-8 44 Q 245 128 492 66" stroke="url(#ropeDarkL)" stroke-width="6.6" stroke-dasharray="5 6" stroke-linecap="round" fill="none" opacity="0.68"/>
-      <path d="M-8 44 Q 245 128 492 66" stroke="#fff6d0" stroke-width="2.4" stroke-dasharray="4 8" stroke-dashoffset="3" stroke-linecap="round" fill="none" opacity="0.78"/>
-      <!-- Small gold knot & hanging tassel at ring attachment -->
-      <circle cx="490" cy="56" r="10" fill="url(#ropeGoldL)" stroke="#6e4a0d" stroke-width="1.2"/>
-      <path d="M487 66 L482 94 M490 66 L490 98 M493 66 L498 94" stroke="url(#ropeGoldL)" stroke-width="2.4" stroke-linecap="round"/>
+
+      <!-- Upper 3D thick braided silk cord -->
+      <g filter="url(#ropeShadowL)">
+        <!-- Deep outer cylinder outline -->
+        <path d="M-12 18 Q 225 106 490 50" stroke="#3a2404" stroke-width="17" stroke-linecap="round" fill="none"/>
+        <!-- Main metallic 3D body -->
+        <path d="M-12 18 Q 225 106 490 50" stroke="url(#ropeGoldL)" stroke-width="13.5" stroke-linecap="round" fill="none"/>
+        <!-- Underside ambient occlusion shadow along cord -->
+        <path d="M-12 22 Q 225 110 490 54" stroke="#422904" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.58"/>
+        <!-- Braided twist grooves -->
+        <path d="M-12 18 Q 225 106 490 50" stroke="url(#ropeDarkL)" stroke-width="12.5" stroke-dasharray="6.5 9.5" stroke-linecap="butt" fill="none" opacity="0.78"/>
+        <!-- Secondary interleaved gold strand -->
+        <path d="M-12 17 Q 225 105 490 49" stroke="#f6d57a" stroke-width="6.5" stroke-dasharray="6 10" stroke-dashoffset="7" stroke-linecap="round" fill="none" opacity="0.9"/>
+        <!-- Razor specular silk highlight -->
+        <path d="M-12 14.5 Q 225 102 490 46.5" stroke="#fffce8" stroke-width="2.6" stroke-dasharray="7 9" stroke-dashoffset="2" stroke-linecap="round" fill="none" opacity="0.95"/>
+      </g>
+
+      <!-- Lower looser 3D braided silk cord -->
+      <g filter="url(#ropeShadowL)">
+        <path d="M-12 48 Q 245 138 490 68" stroke="#3a2404" stroke-width="12.5" stroke-linecap="round" fill="none"/>
+        <path d="M-12 48 Q 245 138 490 68" stroke="url(#ropeGoldL)" stroke-width="9.8" stroke-linecap="round" fill="none"/>
+        <path d="M-12 51 Q 245 141 490 71" stroke="#3e2604" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.55"/>
+        <path d="M-12 48 Q 245 138 490 68" stroke="url(#ropeDarkL)" stroke-width="8.8" stroke-dasharray="5.5 7.5" stroke-linecap="butt" fill="none" opacity="0.76"/>
+        <path d="M-12 45.5 Q 245 135 490 65.5" stroke="#fffbe0" stroke-width="2.1" stroke-dasharray="5 8" stroke-dashoffset="3" stroke-linecap="round" fill="none" opacity="0.9"/>
+      </g>
+
+      <!-- 3D Hanging Gold Tassel (back darker strands + front bright strands) -->
+      <g filter="url(#ropeShadowL)">
+        <path d="M484 68 Q478 86 474 106 M487 68 Q485 88 483 110 M490 68 Q491 90 491 112 M493 68 Q496 88 498 108 M496 68 Q501 86 504 103" stroke="#6f4a0c" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M485 68 Q481 86 478 107 M488 68 Q487 89 486 112 M491 68 Q492 90 493 111 M494 68 Q498 86 500 105" stroke="url(#ropeGoldL)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M489 69 Q489 88 489 109" stroke="#fff8d4" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.85"/>
+        <!-- Wrapped collar band -->
+        <rect x="480" y="64" width="20" height="6" rx="3" fill="url(#ropeGoldL)" stroke="#4f3306" stroke-width="1"/>
+        <!-- 3D Spherical Gold Knot -->
+        <circle cx="490" cy="57" r="12" fill="url(#knotOrbL)" stroke="#4d3106" stroke-width="1.1"/>
+        <ellipse cx="486" cy="52" rx="4.2" ry="2.4" fill="#fffce8" opacity="0.85" transform="rotate(-28 486 52)"/>
+      </g>
     </svg>
 
-    <svg class="entrance__rope entrance__rope--right" viewBox="0 0 500 140" preserveAspectRatio="none">
+    <svg class="entrance__rope entrance__rope--right" viewBox="0 0 500 156" preserveAspectRatio="none">
       <defs>
-        <linearGradient id="ropeGoldR" x1="500" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#8b6015"/>
-          <stop offset="28%" stop-color="#e8c160"/>
-          <stop offset="56%" stop-color="#fff0b8"/>
-          <stop offset="82%" stop-color="#c6932c"/>
-          <stop offset="100%" stop-color="#7c5410"/>
+        <linearGradient id="ropeGoldR" x1="500" y1="0" x2="0" y2="55" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#6f490c"/>
+          <stop offset="20%" stop-color="#d4a23c"/>
+          <stop offset="44%" stop-color="#fff3c2"/>
+          <stop offset="68%" stop-color="#e2b44e"/>
+          <stop offset="88%" stop-color="#9e6e18"/>
+          <stop offset="100%" stop-color="#5d3c09"/>
         </linearGradient>
-        <linearGradient id="ropeDarkR" x1="500" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#5d3f0c"/>
-          <stop offset="50%" stop-color="#8e6318"/>
-          <stop offset="100%" stop-color="#4e3408"/>
+        <linearGradient id="ropeDarkR" x1="500" y1="0" x2="0" y2="55" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#3d2704"/>
+          <stop offset="50%" stop-color="#754f10"/>
+          <stop offset="100%" stop-color="#382303"/>
         </linearGradient>
+        <radialGradient id="knotOrbR" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fffbe0"/>
+          <stop offset="28%" stop-color="#f3ce6c"/>
+          <stop offset="64%" stop-color="#aa761b"/>
+          <stop offset="100%" stop-color="#4e3206"/>
+        </radialGradient>
+        <filter id="ropeShadowR" x="-5%" y="-25%" width="110%" height="170%">
+          <feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#000000" flood-opacity="0.58"/>
+        </filter>
       </defs>
-      <!-- Upper slack braided rope -->
-      <path d="M508 16 Q 270 96 8 48" stroke="rgba(0,0,0,0.34)" stroke-width="14" stroke-linecap="round" fill="none" transform="translate(0,5)"/>
-      <path d="M508 16 Q 270 96 8 48" stroke="url(#ropeGoldR)" stroke-width="10.5" stroke-linecap="round" fill="none"/>
-      <path d="M508 16 Q 270 96 8 48" stroke="url(#ropeDarkR)" stroke-width="9" stroke-dasharray="6 7" stroke-linecap="round" fill="none" opacity="0.72"/>
-      <path d="M508 16 Q 270 96 8 48" stroke="#fff7d6" stroke-width="3.2" stroke-dasharray="5 9" stroke-dashoffset="4" stroke-linecap="round" fill="none" opacity="0.82"/>
-      <!-- Lower slightly looser braided rope -->
-      <path d="M508 44 Q 255 128 8 66" stroke="rgba(0,0,0,0.28)" stroke-width="11" stroke-linecap="round" fill="none" transform="translate(0,5)"/>
-      <path d="M508 44 Q 255 128 8 66" stroke="url(#ropeGoldR)" stroke-width="7.8" stroke-linecap="round" fill="none"/>
-      <path d="M508 44 Q 255 128 8 66" stroke="url(#ropeDarkR)" stroke-width="6.6" stroke-dasharray="5 6" stroke-linecap="round" fill="none" opacity="0.68"/>
-      <path d="M508 44 Q 255 128 8 66" stroke="#fff6d0" stroke-width="2.4" stroke-dasharray="4 8" stroke-dashoffset="3" stroke-linecap="round" fill="none" opacity="0.78"/>
-      <!-- Small gold knot & hanging tassel at ring attachment -->
-      <circle cx="10" cy="56" r="10" fill="url(#ropeGoldR)" stroke="#6e4a0d" stroke-width="1.2"/>
-      <path d="M7 66 L2 94 M10 66 L10 98 M13 66 L18 94" stroke="url(#ropeGoldR)" stroke-width="2.4" stroke-linecap="round"/>
+
+      <!-- Upper 3D thick braided silk cord -->
+      <g filter="url(#ropeShadowR)">
+        <path d="M512 18 Q 275 106 10 50" stroke="#3a2404" stroke-width="17" stroke-linecap="round" fill="none"/>
+        <path d="M512 18 Q 275 106 10 50" stroke="url(#ropeGoldR)" stroke-width="13.5" stroke-linecap="round" fill="none"/>
+        <path d="M512 22 Q 275 110 10 54" stroke="#422904" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.58"/>
+        <path d="M512 18 Q 275 106 10 50" stroke="url(#ropeDarkR)" stroke-width="12.5" stroke-dasharray="6.5 9.5" stroke-linecap="butt" fill="none" opacity="0.78"/>
+        <path d="M512 17 Q 275 105 10 49" stroke="#f6d57a" stroke-width="6.5" stroke-dasharray="6 10" stroke-dashoffset="7" stroke-linecap="round" fill="none" opacity="0.9"/>
+        <path d="M512 14.5 Q 275 102 10 46.5" stroke="#fffce8" stroke-width="2.6" stroke-dasharray="7 9" stroke-dashoffset="2" stroke-linecap="round" fill="none" opacity="0.95"/>
+      </g>
+
+      <!-- Lower looser 3D braided silk cord -->
+      <g filter="url(#ropeShadowR)">
+        <path d="M512 48 Q 255 138 10 68" stroke="#3a2404" stroke-width="12.5" stroke-linecap="round" fill="none"/>
+        <path d="M512 48 Q 255 138 10 68" stroke="url(#ropeGoldR)" stroke-width="9.8" stroke-linecap="round" fill="none"/>
+        <path d="M512 51 Q 255 141 10 71" stroke="#3e2604" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.55"/>
+        <path d="M512 48 Q 255 138 10 68" stroke="url(#ropeDarkR)" stroke-width="8.8" stroke-dasharray="5.5 7.5" stroke-linecap="butt" fill="none" opacity="0.76"/>
+        <path d="M512 45.5 Q 255 135 10 65.5" stroke="#fffbe0" stroke-width="2.1" stroke-dasharray="5 8" stroke-dashoffset="3" stroke-linecap="round" fill="none" opacity="0.9"/>
+      </g>
+
+      <!-- 3D Hanging Gold Tassel -->
+      <g filter="url(#ropeShadowR)">
+        <path d="M4 68 Q-1 86 -4 103 M7 68 Q4 88 2 108 M10 68 Q9 90 9 112 M13 68 Q15 88 17 110 M16 68 Q22 86 26 106" stroke="#6f4a0c" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M6 68 Q2 86 0 105 M9 68 Q8 89 7 111 M12 68 Q13 90 14 112 M15 68 Q19 86 22 107" stroke="url(#ropeGoldR)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M11 69 Q11 88 11 109" stroke="#fff8d4" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.85"/>
+        <rect x="0" y="64" width="20" height="6" rx="3" fill="url(#ropeGoldR)" stroke="#4f3306" stroke-width="1"/>
+        <circle cx="10" cy="57" r="12" fill="url(#knotOrbR)" stroke="#4d3106" stroke-width="1.1"/>
+        <ellipse cx="6" cy="52" rx="4.2" ry="2.4" fill="#fffce8" opacity="0.85" transform="rotate(-28 6 52)"/>
+      </g>
     </svg>
   </div>
 
-  <!-- Center Wedding Ring + Attractive Caption -->
+  <!-- Center 3D Solitaire Diamond Wedding Ring + Attractive Caption -->
   <div class="entrance__center">
     <p class="entrance__eyebrow">بِدَايَةُ حِكَايَتِنَا</p>
 
     <div class="entrance__ring-wrap" aria-hidden="true">
       <div class="entrance__ring-glow"></div>
-      <svg class="entrance__ring" viewBox="0 0 160 168" fill="none">
+      <svg class="entrance__ring" viewBox="0 0 180 188" fill="none">
         <defs>
-          <linearGradient id="goldBandOuter" x1="20" y1="54" x2="140" y2="156" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#fff2c2"/>
-            <stop offset="28%" stop-color="#e2b857"/>
-            <stop offset="56%" stop-color="#b58325"/>
-            <stop offset="82%" stop-color="#f2d27a"/>
-            <stop offset="100%" stop-color="#8c6216"/>
+          <!-- Outer 3D curved gold shank -->
+          <linearGradient id="ringOuter3D" x1="22" y1="62" x2="158" y2="176" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fff8d8"/>
+            <stop offset="18%" stop-color="#f5d172"/>
+            <stop offset="40%" stop-color="#b88122"/>
+            <stop offset="56%" stop-color="#5e3e08"/>
+            <stop offset="76%" stop-color="#ecc560"/>
+            <stop offset="90%" stop-color="#fff2bc"/>
+            <stop offset="100%" stop-color="#8b5e12"/>
           </linearGradient>
-          <linearGradient id="goldBandInner" x1="80" y1="62" x2="80" y2="150" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#8b6218"/>
-            <stop offset="50%" stop-color="#d4a843"/>
-            <stop offset="100%" stop-color="#fff0bc"/>
+          <!-- Inner comfort-fit curved gold wall -->
+          <linearGradient id="ringInner3D" x1="90" y1="66" x2="90" y2="170" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4e3306"/>
+            <stop offset="28%" stop-color="#9a6c1a"/>
+            <stop offset="55%" stop-color="#f2cd6c"/>
+            <stop offset="82%" stop-color="#fff4ca"/>
+            <stop offset="100%" stop-color="#7c5210"/>
           </linearGradient>
-          <linearGradient id="gemTop" x1="56" y1="14" x2="104" y2="34" gradientUnits="userSpaceOnUse">
+          <!-- Polished chamfer rim highlight -->
+          <linearGradient id="ringRim3D" x1="30" y1="68" x2="150" y2="168" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="55%" stop-color="#eaf6ff"/>
-            <stop offset="100%" stop-color="#cfe6f8"/>
+            <stop offset="30%" stop-color="#ffe7a0"/>
+            <stop offset="60%" stop-color="#9e6d18"/>
+            <stop offset="85%" stop-color="#fff7d4"/>
+            <stop offset="100%" stop-color="#6b470c"/>
           </linearGradient>
-          <linearGradient id="gemLeft" x1="52" y1="22" x2="80" y2="54" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#f4fbff"/>
-            <stop offset="100%" stop-color="#b6d8f2"/>
+          <!-- Prong metallic gradient -->
+          <linearGradient id="prongGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fffbe6"/>
+            <stop offset="45%" stop-color="#e8bd55"/>
+            <stop offset="100%" stop-color="#6a450b"/>
           </linearGradient>
-          <linearGradient id="gemRight" x1="80" y1="22" x2="108" y2="54" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#d7ecfb"/>
-            <stop offset="100%" stop-color="#94c0e4"/>
+          <!-- 3D Brilliant-Cut Diamond Facet Gradients -->
+          <linearGradient id="diaTable" x1="68" y1="14" x2="112" y2="34" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="55%" stop-color="#eef7ff"/>
+            <stop offset="100%" stop-color="#cce6fa"/>
           </linearGradient>
+          <linearGradient id="diaLeft" x1="50" y1="30" x2="90" y2="66" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f5fbff"/>
+            <stop offset="45%" stop-color="#a8d3f2"/>
+            <stop offset="100%" stop-color="#5d94c4"/>
+          </linearGradient>
+          <linearGradient id="diaRight" x1="90" y1="30" x2="130" y2="66" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#d8edfc"/>
+            <stop offset="50%" stop-color="#7eb3dc"/>
+            <stop offset="100%" stop-color="#3f73a3"/>
+          </linearGradient>
+          <linearGradient id="diaCenter" x1="72" y1="32" x2="108" y2="66" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="55%" stop-color="#dff1ff"/>
+            <stop offset="100%" stop-color="#96c4e8"/>
+          </linearGradient>
+          <radialGradient id="diaGlow" cx="50%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+            <stop offset="45%" stop-color="#bfe2ff" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#ffd99a" stop-opacity="0"/>
+          </radialGradient>
         </defs>
 
-        <!-- Sculpted Gold Band (hollow ring with inner bevel + specular highlight) -->
-        <circle cx="80" cy="108" r="46" stroke="url(#goldBandOuter)" stroke-width="14"/>
-        <circle cx="80" cy="108" r="46" stroke="#7d5612" stroke-opacity="0.32" stroke-width="1"/>
-        <circle cx="80" cy="108" r="39.5" stroke="url(#goldBandInner)" stroke-width="2.4"/>
-        <!-- Metallic sheen arc on the left/right shoulders -->
-        <path d="M40 94 A42 42 0 0 1 60 72" stroke="#fff9e2" stroke-opacity="0.88" stroke-width="3" stroke-linecap="round"/>
-        <path d="M120 122 A42 42 0 0 1 100 144" stroke="#fff4cc" stroke-opacity="0.65" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Back inside shadow wall of the 3D band -->
+        <ellipse cx="90" cy="123" rx="52" ry="50" stroke="#3c2604" stroke-width="20" stroke-opacity="0.62"/>
+        <!-- Main thick 3D sculpted gold band -->
+        <ellipse cx="90" cy="120" rx="52" ry="49" stroke="url(#ringOuter3D)" stroke-width="19"/>
+        <!-- Raised outer bevel rim -->
+        <ellipse cx="90" cy="120" rx="60.2" ry="57.2" stroke="url(#ringRim3D)" stroke-width="1.8" stroke-opacity="0.82"/>
+        <!-- Deep inner comfort-fit barrel wall -->
+        <ellipse cx="90" cy="121.5" rx="43.5" ry="41" stroke="url(#ringInner3D)" stroke-width="5.2"/>
+        <!-- Sharp inner specular groove -->
+        <ellipse cx="90" cy="120" rx="41.5" ry="39" stroke="#fff6d4" stroke-opacity="0.48" stroke-width="1"/>
 
-        <!-- Crown / 4-Prong Gold Setting -->
-        <path d="M62 64 L54 44 L66 56 L80 62 L94 56 L106 44 L98 64 Z" fill="url(#goldBandOuter)" stroke="#7a5410" stroke-width="1.2" stroke-linejoin="round"/>
-        <rect x="65" y="60" width="30" height="7" rx="3" fill="url(#goldBandOuter)" stroke="#7a5410" stroke-width="0.9"/>
+        <!-- Specular metallic sheen arcs on shoulders -->
+        <path d="M41 104 A49 46 0 0 1 65 78" stroke="#fffdf0" stroke-opacity="0.96" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M139 136 A49 46 0 0 1 114 162" stroke="#fff4cc" stroke-opacity="0.72" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M119 77 A49 46 0 0 1 139 102" stroke="#fffbe4" stroke-opacity="0.6" stroke-width="2.1" stroke-linecap="round"/>
 
-        <!-- Faceted Brilliant-Cut Diamond -->
-        <polygon points="62,16 98,16 112,31 80,58 48,31" fill="url(#gemTop)" stroke="#7da6c7" stroke-width="1.35" stroke-linejoin="round"/>
-        <!-- Side & center facets -->
-        <polygon points="48,31 66,31 80,58" fill="url(#gemLeft)" stroke="#7da6c7" stroke-width="0.9" stroke-linejoin="round"/>
-        <polygon points="112,31 94,31 80,58" fill="url(#gemRight)" stroke="#7da6c7" stroke-width="0.9" stroke-linejoin="round"/>
-        <polygon points="66,31 94,31 80,58" fill="#ffffff" fill-opacity="0.72" stroke="#7da6c7" stroke-width="0.9" stroke-linejoin="round"/>
-        <!-- Crown table facets -->
-        <polygon points="62,16 98,16 94,31 66,31" fill="#ffffff" fill-opacity="0.88" stroke="#7da6c7" stroke-width="0.9" stroke-linejoin="round"/>
-        <line x1="62" y1="16" x2="66" y2="31" stroke="#8cb6d6" stroke-width="0.85"/>
-        <line x1="98" y1="16" x2="94" y2="31" stroke="#8cb6d6" stroke-width="0.85"/>
+        <!-- 3D Cathedral Crown Gallery / Basket -->
+        <path d="M62 74 Q70 58 76 52 L104 52 Q110 58 118 74 Q104 79 90 80 Q76 79 62 74 Z" fill="url(#ringInner3D)" stroke="#4c3106" stroke-width="1.2"/>
+        <rect x="70" y="66" width="40" height="8" rx="4" fill="url(#ringOuter3D)" stroke="#5b3b09" stroke-width="1"/>
 
-        <!-- Crisp 4-point diamond sparkles -->
-        <path d="M126 12 L128 19 L135 21 L128 23 L126 30 L124 23 L117 21 L124 19 Z" fill="#fffaf0" stroke="#e2b857" stroke-width="0.8"/>
-        <path d="M35 20 L36.5 24.5 L41 26 L36.5 27.5 L35 32 L33.5 27.5 L29 26 L33.5 24.5 Z" fill="#fff6dc" stroke="#d4a843" stroke-width="0.7"/>
-        <circle cx="72" cy="22" r="2.2" fill="#ffffff"/>
+        <!-- Halo light behind diamond -->
+        <circle cx="90" cy="34" r="36" fill="url(#diaGlow)"/>
+
+        <!-- 3D Brilliant-Cut Diamond -->
+        <!-- Outer silhouette shadow -->
+        <polygon points="69,14 111,14 130,32 90,67 50,32" fill="#2b557a" opacity="0.35" transform="translate(0,2.5)"/>
+        <!-- Crown left / right -->
+        <polygon points="50,32 69,14 73,32" fill="#f0f9ff" stroke="#85b2d4" stroke-width="0.9" stroke-linejoin="round"/>
+        <polygon points="130,32 111,14 107,32" fill="#c7e4fa" stroke="#78a6c9" stroke-width="0.9" stroke-linejoin="round"/>
+        <!-- Pavilion left / right / center -->
+        <polygon points="50,32 73,32 90,67" fill="url(#diaLeft)" stroke="#6898be" stroke-width="0.9" stroke-linejoin="round"/>
+        <polygon points="130,32 107,32 90,67" fill="url(#diaRight)" stroke="#5d8fb8" stroke-width="0.9" stroke-linejoin="round"/>
+        <polygon points="73,32 107,32 90,67" fill="url(#diaCenter)" stroke="#7aaad0" stroke-width="0.9" stroke-linejoin="round"/>
+        <!-- Center table & prismatic fire flashes -->
+        <polygon points="69,14 111,14 107,32 73,32" fill="url(#diaTable)" stroke="#88b6d9" stroke-width="1" stroke-linejoin="round"/>
+        <polygon points="74,17 94,17 85,29 74,29" fill="#ffffff" fill-opacity="0.9"/>
+        <polygon points="94,17 107,17 104,29 90,29" fill="#ffe6f0" fill-opacity="0.48"/>
+        <polygon points="58,32 71,32 82,52" fill="#d9f4ff" fill-opacity="0.52"/>
+        <polygon points="122,32 109,32 98,52" fill="#fff1cc" fill-opacity="0.38"/>
+
+        <!-- 3D Sculpted Gold Prongs gripping the diamond -->
+        <path d="M62 67 L51 31 Q54 27 59 31 L69 65 Z" fill="url(#prongGold)" stroke="#5a3a08" stroke-width="0.9"/>
+        <path d="M118 67 L129 31 Q126 27 121 31 L111 65 Z" fill="url(#prongGold)" stroke="#5a3a08" stroke-width="0.9"/>
+        <path d="M77 69 L72 34 Q75 30 78 34 L82 69 Z" fill="url(#prongGold)" stroke="#5a3a08" stroke-width="0.7" opacity="0.92"/>
+        <path d="M103 69 L108 34 Q105 30 102 34 L98 69 Z" fill="url(#prongGold)" stroke="#5a3a08" stroke-width="0.7" opacity="0.92"/>
+
+        <!-- Crisp Animated Diamond Sparkles -->
+        <g class="ring-sparkle ring-sparkle--1">
+          <path d="M138 10 L140.5 18.5 L149 21 L140.5 23.5 L138 32 L135.5 23.5 L127 21 L135.5 18.5 Z" fill="#ffffff" stroke="#f0c860" stroke-width="0.8"/>
+        </g>
+        <g class="ring-sparkle ring-sparkle--2">
+          <path d="M40 16 L42 22 L48 24 L42 26 L40 32 L38 26 L32 24 L38 22 Z" fill="#fffbe8" stroke="#e2b44e" stroke-width="0.7"/>
+        </g>
+        <g class="ring-sparkle ring-sparkle--3">
+          <path d="M90 1 L91.5 6 L96.5 7.5 L91.5 9 L90 14 L88.5 9 L83.5 7.5 L88.5 6 Z" fill="#ffffff"/>
+        </g>
+        <circle cx="80" cy="21" r="2.6" fill="#ffffff"/>
       </svg>
       <span class="entrance__monogram">أ &amp; ن</span>
     </div>
