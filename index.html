@@ -1552,21 +1552,33 @@ html[data-theme="dark"] .entrance__panel {
   position: absolute;
   left: 0;
   right: 0;
-  top: 50%;
-  height: 18px;
+  top: 48%;
+  height: 36px;
   transform: translateY(-50%);
   pointer-events: none;
-  z-index: 2;
+  z-index: 4;
 }
 
 .entrance__ribbon {
   position: absolute;
-  top: 50%;
-  width: 50%;
-  height: 3px;
-  transform: translateY(-50%);
-  background: linear-gradient(90deg, #b88c3b 0%, #ffe8a6 55%, #d4af5a 100%);
-  box-shadow: 0 0 14px rgba(212, 175, 90, 0.65), 0 0 28px rgba(255, 232, 166, 0.45);
+  top: 6px;
+  width: calc(50% - clamp(62px, 13vw, 82px));
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #8f651a 0%,
+    #f3cf72 24%,
+    #fff8dc 50%,
+    #d4a43f 76%,
+    #8f651a 100%
+  );
+  background-size: 220% 100%;
+  box-shadow:
+    0 2px 10px rgba(138, 96, 20, 0.55),
+    0 0 18px rgba(242, 202, 110, 0.85),
+    0 0 32px rgba(255, 232, 166, 0.55);
+  animation: ribbonShimmer 2.8s linear infinite, ribbonSway 4s ease-in-out infinite;
   transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease;
 }
 
@@ -1575,10 +1587,35 @@ html[data-theme="dark"] .entrance__panel {
   position: absolute;
   left: 0;
   right: 0;
-  top: 8px;
-  height: 1.5px;
-  background: linear-gradient(90deg, rgba(184, 140, 59, 0.4), rgba(255, 232, 166, 0.9), rgba(184, 140, 59, 0.4));
-  box-shadow: 0 0 10px rgba(212, 175, 90, 0.45);
+  top: 20px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #8f651a 0%,
+    #e8bf60 28%,
+    #fff6d6 50%,
+    #c89634 72%,
+    #8f651a 100%
+  );
+  background-size: 220% 100%;
+  box-shadow:
+    0 2px 8px rgba(138, 96, 20, 0.48),
+    0 0 14px rgba(242, 202, 110, 0.78);
+  animation: ribbonShimmer 2.8s linear infinite reverse;
+}
+
+.entrance__ribbon--left::after,
+.entrance__ribbon--right::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, #fffaf0 0%, #f0c969 55%, #9a6c1b 100%);
+  box-shadow: 0 0 16px rgba(255, 224, 130, 0.95);
 }
 
 .entrance__ribbon--left {
@@ -1586,9 +1623,27 @@ html[data-theme="dark"] .entrance__panel {
   transform-origin: left center;
 }
 
+.entrance__ribbon--left::after {
+  right: -5px;
+}
+
 .entrance__ribbon--right {
   right: 0;
   transform-origin: right center;
+}
+
+.entrance__ribbon--right::after {
+  left: -5px;
+}
+
+@keyframes ribbonShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
+}
+
+@keyframes ribbonSway {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
 }
 
 .entrance__center {
@@ -1705,12 +1760,14 @@ html[data-theme="dark"] .entrance__caption {
 }
 
 .entrance.is-cut .entrance__ribbon--left {
-  transform: translateY(-50%) translateX(-100%) rotate(-12deg) scaleX(0.35);
+  animation: none;
+  transform: translateX(-100%) rotate(-10deg) scaleX(0.35);
   opacity: 0;
 }
 
 .entrance.is-cut .entrance__ribbon--right {
-  transform: translateY(-50%) translateX(100%) rotate(12deg) scaleX(0.35);
+  animation: none;
+  transform: translateX(100%) rotate(10deg) scaleX(0.35);
   opacity: 0;
 }
 
@@ -5965,6 +6022,10 @@ ${h}`,f=`https://wa.me/${xm}?text=${encodeURIComponent(d)}`;window.open(f,"_blan
         // Tint leaves gently by height
         rgb *= mix(1.0, 0.52 + 0.48 * vHeight, isLeaf * (1.0 - dEase));
 
+        // Exact 4-second periodic floral glow & fade cycle (2π / 4s = 1.5707963)
+        float glow4s = 0.5 + 0.5 * sin(uTime * 1.5707963 + vSeed * 6.28318);
+        glow4s = smoothstep(0.28, 0.96, glow4s) * (1.0 - isLeaf * 0.55);
+
         // Adaptive colour rendering for LIGHT (vivid botanical ivory) vs DARK (velvet night)
         if (uLightMode > 0.5) {
           // Vivid watercolor rose, champagne gold & rich sage canopy framing warm ivory
@@ -5974,17 +6035,21 @@ ${h}`,f=`https://wa.me/${xm}?text=${encodeURIComponent(d)}`;window.open(f,"_blan
             smoothstep(0.16, 0.82, vPool * 0.35 + vSeed * 0.42)
           );
           vec3 baseLight = mix(tex.rgb * 0.62, lightTint, 0.72);
-          // Clicking/hovering adds a warm golden shimmer right where you touch
-          vec3 glowGold = vec3(0.96, 0.74, 0.28);
-          rgb = mix(baseLight, glowGold, clamp(vHover * (0.50 + uClickPulse * 0.50), 0.0, 0.82));
-          float lightAlpha = a * vAlpha * mix(0.86, 0.58, isLeaf);
-          gl_FragColor = vec4(rgb, lightAlpha);
+          // 4s breathing glow + strong warm golden shimmer when hovering/clicking with cursor
+          vec3 glowGold = vec3(1.0, 0.80, 0.30);
+          float hoverBoost = clamp(vHover * (0.85 + uClickPulse * 0.60), 0.0, 0.95);
+          float totalGlow = clamp(hoverBoost + glow4s * 0.36 * (1.0 - isLeaf), 0.0, 0.96);
+          rgb = mix(baseLight, glowGold, totalGlow);
+          float lightAlpha = a * vAlpha * (mix(0.84, 0.56, isLeaf) + glow4s * 0.16 + vHover * 0.24);
+          gl_FragColor = vec4(rgb, clamp(lightAlpha, 0.0, 1.0));
         } else {
-          // Dark mode: velvety luminous glow
-          rgb *= mix(0.68, 0.38, isLeaf);
-          rgb *= 1.0 + (1.0 - isLeaf) * uBrightnessOnTouch * vHover * (4.0 + uClickPulse * 4.5);
-          float finalAlpha = a * vAlpha * mix(0.34, 0.16, isLeaf);
-          gl_FragColor = vec4(rgb, finalAlpha);
+          // Dark mode: velvety luminous glow that pulses every 4s & flares brightly under cursor
+          rgb *= mix(0.62, 0.34, isLeaf);
+          float autoPulse = 1.0 + glow4s * 1.15 * (1.0 - isLeaf);
+          float hoverFlare = (1.0 - isLeaf) * uBrightnessOnTouch * vHover * (7.5 + uClickPulse * 6.0);
+          rgb *= autoPulse + hoverFlare;
+          float finalAlpha = a * vAlpha * (mix(0.32, 0.15, isLeaf) + glow4s * 0.14 + vHover * 0.28);
+          gl_FragColor = vec4(rgb, clamp(finalAlpha, 0.0, 1.0));
         }
       }
     `}),me=new Js(se,ce);C.add(me),Ba=ie=>{let A=ie==="dark";v.setClearColor(A?328968:16513267,1),C.background=new Ue(A?328968:16513267),j.uLightMode.value=A?0:1,Q.uniforms.uLightMode.value=A?0:1,ce.blending=A?dn:hn,ce.needsUpdate=!0,q.strength=A?a==="low"?.22:.3:.03,q.threshold=A?.58:.94};let Se=sr(m,!0),ye=new wi({map:Se,transparent:!0,opacity:.025,depthWrite:!1,blending:dn}),ke=[];for(let ie=0;ie<16;ie++){let A=new Zi(ye);A.position.set((R()-.5)*30,(R()-.5)*16,-8-R()*65);let $=4+R()*9;A.scale.set($,$,1),C.add(A),ke.push({sp:A,speed:.15+R()*.25,phase:R()*Math.PI*2})}let je=null;if(c){je=new cn;let ie=sr(g,!0),A=sr(_,!0);[{tex:ie,x:-7,y:-4,z:-26,s:26},{tex:A,x:7.5,y:-3.5,z:-32,s:24}].forEach($=>{let F=new wi({map:$.tex,transparent:!0,opacity:.06,depthWrite:!1,blending:dn}),ee=new Zi(F);ee.position.set($.x,$.y,$.z),ee.scale.set($.s,$.s*1.25,1),je.add(ee)}),C.add(je)}let De=[new I(0,.2,9),new I(0,0,-7),new I(-1.2,-.3,-22),new I(0,0,-37),new I(.6,.2,-50),new I(0,.2,-62)],N=[new I(0,-.6,-18),new I(0,-.8,-28),new I(0,-1.4,-44),new I(0,-.2,-58),new I(0,0,-70),new I(0,-.5,-84)],lt=[7.6,8.8,8.4,11.4,15,7.6],Me=[5.6,7.6,5.8,7.8,11.5,5.4],Te=[.06,.04,.08,.04,.01,.1],be=[1,.85,.9,.82,.3,.72],Xe=[1,.72,.65,.55,.25,.52],Oe=new Ji(De),Re=new Ji(N),He=new I,Ze=new I;function Je(ie,A){let $=Math.max(0,Math.min(ie.length-1,A)),F=Math.floor($),ee=Math.min(ie.length-1,F+1),re=$-F,Ne=re*re*(3-2*re);return ie[F]+(ie[ee]-ie[F])*Ne}Yn=Ql();let E=window.matchMedia("(hover: hover) and (pointer: fine)").matches,y=.5,H=.5,te=0,ne=0;window.addEventListener("pointerdown",ie=>{y=ie.pageX/window.innerWidth,H=1-(ie.pageY-window.scrollY)/window.innerHeight,ne=1,Pn.setPointer(ie.pageX/window.innerWidth,ie.pageY/window.innerHeight)},{passive:!0}),E?(window.addEventListener("pointermove",ie=>{y=ie.pageX/window.innerWidth,H=1-(ie.pageY-window.scrollY)/window.innerHeight,te=1,Pn.setPointer(ie.pageX/window.innerWidth,ie.pageY/window.innerHeight)},{passive:!0}),window.addEventListener("pointerleave",()=>{te=0})):(window.addEventListener("touchmove",ie=>{if(ie.touches.length===1){let A=ie.touches[0];y=A.clientX/window.innerWidth,H=1-A.clientY/window.innerHeight,te=.75}},{passive:!0}),window.addEventListener("touchend",()=>{te=0}));let ae=!1,fe=0,le=null;function W(ie){ae=!!ie,Yn.setAutoScroll(!ae),Pn.setGust(ae),Em.setMuffle(ae)}s&&(s.addEventListener("pointerenter",()=>W(!0)),s.addEventListener("pointerleave",()=>W(!1)),s.addEventListener("pointerdown",ie=>{ie.pointerType==="touch"&&(clearTimeout(le),W(!0))}),s.addEventListener("pointerup",ie=>{ie.pointerType==="touch"&&(le=setTimeout(()=>W(!1),400))}),s.addEventListener("click",()=>{let ie=Math.min(5,Math.round(Yn.getProgress())+1);Yn.jumpTo(ie)}));function ge(){let ie=window.innerWidth,A=window.innerHeight;U.aspect=ie/A,U.updateProjectionMatrix(),v.setSize(ie,A),w.setSize(ie,A),q.resolution.set(ie,A);let $=Math.max(.4,Math.min(1,1-(1-(ie-768)/672)*.6));Q.uniforms.uChroma.value=.0014*$}ge(),window.addEventListener("resize",ge,{passive:!0});let pe=0;setTimeout(()=>{t&&t.classList.add("gone")},180),setTimeout(()=>{n&&n.classList.add("on"),Pn.setActive(!0)},460);let _e=performance.now(),he=0,ue=!1;function Ce(ie){requestAnimationFrame(Ce);let A=Math.min(.05,(ie-_e)/1e3);_e=ie;let $=ie*.001;!ue&&A>.022&&$>2.5?(he+=A,he>2&&(ue=!0,je&&(je.visible=!1),q.strength=.28,se.setDrawRange(0,Math.floor(l*.72)))):he=Math.max(0,he-A*.5),pe<1&&(pe=Math.min(1,pe+A*.72),j.uIntro.value=pe*pe*(3-2*pe));let{p:F,velocity:ee}=Yn.update(A),re=Math.max(0,Math.min(1,F/5));Oe.getPoint(re,He),Re.getPoint(re,Ze);let Ne=Math.sin($*.17)*.42,Ge=Math.cos($*.13)*.28,Ke=Math.sin($*.11)*.35;U.position.set(He.x+Ne,He.y+Ge,He.z+Ke),U.lookAt(Ze.x,Ze.y,Ze.z),x.position.y=Math.sin($*.19)*.18,x.position.z=Math.cos($*.11)*.24,x.rotation.x=Math.sin($*.14)*.016+(1-pe)*.09,x.rotation.z=Math.sin($*.09)*.008;let dt=ae?2.5:3;fe+=((ae?1:0)-fe)*Math.min(1,A*dt),j.uDisperse.value=fe;let it=P*(1+fe*1.2);Math.abs(U.fov-it)>.05&&(U.fov=it,U.updateProjectionMatrix()),j.uMouse.value.x+=(y-j.uMouse.value.x)*Math.min(1,A*8),j.uMouse.value.y+=(H-j.uMouse.value.y)*Math.min(1,A*8),j.uMouseActive.value+=(te-j.uMouseActive.value)*Math.min(1,A*5),ne=Math.max(0,ne-A*1.9),j.uClickPulse.value=ne*ne,j.uApertureX.value=Je(lt,F),j.uApertureY.value=Je(Me,F),j.uApertureDim.value=Je(Te,F),j.uDensityFade.value=Je(be,F),j.uTime.value=$,Q.uniforms.uTime.value=$,Q.uniforms.uVignette.value=Math.min(.5,Math.abs(ee)*.08);for(let Ve=0;Ve<ke.length;Ve++){let Tt=ke[Ve];Tt.sp.position.y+=Math.sin($*Tt.speed+Tt.phase)*.004}w.render(),Pn.setDensity(Je(Xe,F)),Pn.update(A,$),ns.update(F)}requestAnimationFrame(Ce)}});Um();})();
