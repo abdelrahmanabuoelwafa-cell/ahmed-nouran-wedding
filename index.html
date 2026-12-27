@@ -1786,36 +1786,8 @@ html[data-theme="dark"] .entrance__caption {
     0 2px 14px rgba(5, 5, 8, 0.85);
 }
 
-.entrance__hint {
-  position: absolute;
-  inset-block-end: clamp(22px, 4.5vh, 44px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-  white-space: nowrap;
-  font-size: clamp(0.72rem, 1.5vw, 0.80rem);
-  color: var(--ink-300);
-  padding: 5px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--gold-line);
-  background: var(--surface-pill);
-  margin: 0;
-  animation: hintPulse 2.2s ease-in-out infinite;
-  transition: opacity 380ms ease;
-}
-
-@keyframes hintPulse {
-  0%, 100% { opacity: 0.68; transform: translate(-50%, 0); }
-  50% { opacity: 0.96; transform: translate(-50%, -2px); }
-}
-
 .entrance.is-cut {
   pointer-events: none;
-}
-
-.entrance.is-cut .entrance__hint {
-  opacity: 0;
-  animation: none;
 }
 
 .entrance.is-cut .entrance__rope--left {
@@ -2359,7 +2331,6 @@ html[data-theme="dark"] .entrance__caption {
 
     <h2 class="entrance__caption">قُصَّ الشَّرِيطَ وَشَارِكْنَا فَرْحَتَنَا ✨</h2>
   </div>
-  <p class="entrance__hint">حرّك المؤشّر أو اضغط لفتح الدعوة</p>
 </div>
 
 <script>
