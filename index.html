@@ -1552,98 +1552,43 @@ html[data-theme="dark"] .entrance__panel {
   position: absolute;
   left: 0;
   right: 0;
-  top: 48%;
-  height: 36px;
-  transform: translateY(-50%);
+  top: 49%;
+  height: clamp(92px, 18vh, 148px);
+  transform: translateY(-42%);
   pointer-events: none;
   z-index: 4;
 }
 
-.entrance__ribbon {
+.entrance__rope {
   position: absolute;
-  top: 6px;
-  width: calc(50% - clamp(62px, 13vw, 82px));
-  height: 5px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    #8f651a 0%,
-    #f3cf72 24%,
-    #fff8dc 50%,
-    #d4a43f 76%,
-    #8f651a 100%
-  );
-  background-size: 220% 100%;
-  box-shadow:
-    0 2px 10px rgba(138, 96, 20, 0.55),
-    0 0 18px rgba(242, 202, 110, 0.85),
-    0 0 32px rgba(255, 232, 166, 0.55);
-  animation: ribbonShimmer 2.8s linear infinite, ribbonSway 4s ease-in-out infinite;
-  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease;
+  top: 0;
+  height: 100%;
+  width: calc(50% - clamp(56px, 12.5vw, 76px));
+  overflow: visible;
+  filter: drop-shadow(0 6px 14px rgba(180, 130, 40, 0.35));
+  transition: transform 820ms cubic-bezier(0.32, 0, 0.67, 0.2), opacity 620ms ease;
 }
 
-.entrance__ribbon::before {
-  content: '';
-  position: absolute;
+.entrance__rope--left {
   left: 0;
+  transform-origin: left 20%;
+  animation: ropeSwayLeft 4.6s ease-in-out infinite;
+}
+
+.entrance__rope--right {
   right: 0;
-  top: 20px;
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    #8f651a 0%,
-    #e8bf60 28%,
-    #fff6d6 50%,
-    #c89634 72%,
-    #8f651a 100%
-  );
-  background-size: 220% 100%;
-  box-shadow:
-    0 2px 8px rgba(138, 96, 20, 0.48),
-    0 0 14px rgba(242, 202, 110, 0.78);
-  animation: ribbonShimmer 2.8s linear infinite reverse;
+  transform-origin: right 20%;
+  animation: ropeSwayRight 4.6s ease-in-out infinite;
 }
 
-.entrance__ribbon--left::after,
-.entrance__ribbon--right::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  transform: translateY(-50%);
-  background: radial-gradient(circle, #fffaf0 0%, #f0c969 55%, #9a6c1b 100%);
-  box-shadow: 0 0 16px rgba(255, 224, 130, 0.95);
+@keyframes ropeSwayLeft {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(1.3deg) translateY(4px); }
 }
 
-.entrance__ribbon--left {
-  left: 0;
-  transform-origin: left center;
-}
-
-.entrance__ribbon--left::after {
-  right: -5px;
-}
-
-.entrance__ribbon--right {
-  right: 0;
-  transform-origin: right center;
-}
-
-.entrance__ribbon--right::after {
-  left: -5px;
-}
-
-@keyframes ribbonShimmer {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 220% 50%; }
-}
-
-@keyframes ribbonSway {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
+@keyframes ropeSwayRight {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(-1.3deg) translateY(4px); }
 }
 
 .entrance__center {
@@ -1759,15 +1704,15 @@ html[data-theme="dark"] .entrance__caption {
   pointer-events: none;
 }
 
-.entrance.is-cut .entrance__ribbon--left {
+.entrance.is-cut .entrance__rope--left {
   animation: none;
-  transform: translateX(-100%) rotate(-10deg) scaleX(0.35);
+  transform: translateX(-18%) translateY(34%) rotate(28deg);
   opacity: 0;
 }
 
-.entrance.is-cut .entrance__ribbon--right {
+.entrance.is-cut .entrance__rope--right {
   animation: none;
-  transform: translateX(100%) rotate(10deg) scaleX(0.35);
+  transform: translateX(18%) translateY(34%) rotate(-28deg);
   opacity: 0;
 }
 
@@ -2036,10 +1981,67 @@ html[data-theme="dark"] .entrance__caption {
   </div>
   <div class="entrance__seam" aria-hidden="true"></div>
 
-  <!-- Two silk threads extending from left and right into the wedding ring -->
+  <!-- Two realistic braided golden silk ropes draping with slack from both sides to the ring -->
   <div class="entrance__ribbons" aria-hidden="true">
-    <span class="entrance__ribbon entrance__ribbon--left"></span>
-    <span class="entrance__ribbon entrance__ribbon--right"></span>
+    <svg class="entrance__rope entrance__rope--left" viewBox="0 0 500 140" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ropeGoldL" x1="0" y1="0" x2="500" y2="60" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#8b6015"/>
+          <stop offset="28%" stop-color="#e8c160"/>
+          <stop offset="56%" stop-color="#fff0b8"/>
+          <stop offset="82%" stop-color="#c6932c"/>
+          <stop offset="100%" stop-color="#7c5410"/>
+        </linearGradient>
+        <linearGradient id="ropeDarkL" x1="0" y1="0" x2="500" y2="60" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#5d3f0c"/>
+          <stop offset="50%" stop-color="#8e6318"/>
+          <stop offset="100%" stop-color="#4e3408"/>
+        </linearGradient>
+      </defs>
+      <!-- Upper slack braided rope -->
+      <path d="M-8 16 Q 230 96 492 48" stroke="rgba(0,0,0,0.34)" stroke-width="14" stroke-linecap="round" fill="none" transform="translate(0,5)"/>
+      <path d="M-8 16 Q 230 96 492 48" stroke="url(#ropeGoldL)" stroke-width="10.5" stroke-linecap="round" fill="none"/>
+      <path d="M-8 16 Q 230 96 492 48" stroke="url(#ropeDarkL)" stroke-width="9" stroke-dasharray="6 7" stroke-linecap="round" fill="none" opacity="0.72"/>
+      <path d="M-8 16 Q 230 96 492 48" stroke="#fff7d6" stroke-width="3.2" stroke-dasharray="5 9" stroke-dashoffset="4" stroke-linecap="round" fill="none" opacity="0.82"/>
+      <!-- Lower slightly looser braided rope -->
+      <path d="M-8 44 Q 245 128 492 66" stroke="rgba(0,0,0,0.28)" stroke-width="11" stroke-linecap="round" fill="none" transform="translate(0,5)"/>
+      <path d="M-8 44 Q 245 128 492 66" stroke="url(#ropeGoldL)" stroke-width="7.8" stroke-linecap="round" fill="none"/>
+      <path d="M-8 44 Q 245 128 492 66" stroke="url(#ropeDarkL)" stroke-width="6.6" stroke-dasharray="5 6" stroke-linecap="round" fill="none" opacity="0.68"/>
+      <path d="M-8 44 Q 245 128 492 66" stroke="#fff6d0" stroke-width="2.4" stroke-dasharray="4 8" stroke-dashoffset="3" stroke-linecap="round" fill="none" opacity="0.78"/>
+      <!-- Small gold knot & hanging tassel at ring attachment -->
+      <circle cx="490" cy="56" r="10" fill="url(#ropeGoldL)" stroke="#6e4a0d" stroke-width="1.2"/>
+      <path d="M487 66 L482 94 M490 66 L490 98 M493 66 L498 94" stroke="url(#ropeGoldL)" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="entrance__rope entrance__rope--right" viewBox="0 0 500 140" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ropeGoldR" x1="500" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#8b6015"/>
+          <stop offset="28%" stop-color="#e8c160"/>
+          <stop offset="56%" stop-color="#fff0b8"/>
+          <stop offset="82%" stop-color="#c6932c"/>
+          <stop offset="100%" stop-color="#7c5410"/>
+        </linearGradient>
+        <linearGradient id="ropeDarkR" x1="500" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#5d3f0c"/>
+          <stop offset="50%" stop-color="#8e6318"/>
+          <stop offset="100%" stop-color="#4e3408"/>
+        </linearGradient>
+      </defs>
+      <!-- Upper slack braided rope -->
+      <path d="M508 16 Q 270 96 8 48" stroke="rgba(0,0,0,0.34)" stroke-width="14" stroke-linecap="round" fill="none" transform="translate(0,5)"/>
+      <path d="M508 16 Q 270 96 8 48" stroke="url(#ropeGoldR)" stroke-width="10.5" stroke-linecap="round" fill="none"/>
+      <path d="M508 16 Q 270 96 8 48" stroke="url(#ropeDarkR)" stroke-width="9" stroke-dasharray="6 7" stroke-linecap="round" fill="none" opacity="0.72"/>
+      <path d="M508 16 Q 270 96 8 48" stroke="#fff7d6" stroke-width="3.2" stroke-dasharray="5 9" stroke-dashoffset="4" stroke-linecap="round" fill="none" opacity="0.82"/>
+      <!-- Lower slightly looser braided rope -->
+      <path d="M508 44 Q 255 128 8 66" stroke="rgba(0,0,0,0.28)" stroke-width="11" stroke-linecap="round" fill="none" transform="translate(0,5)"/>
+      <path d="M508 44 Q 255 128 8 66" stroke="url(#ropeGoldR)" stroke-width="7.8" stroke-linecap="round" fill="none"/>
+      <path d="M508 44 Q 255 128 8 66" stroke="url(#ropeDarkR)" stroke-width="6.6" stroke-dasharray="5 6" stroke-linecap="round" fill="none" opacity="0.68"/>
+      <path d="M508 44 Q 255 128 8 66" stroke="#fff6d0" stroke-width="2.4" stroke-dasharray="4 8" stroke-dashoffset="3" stroke-linecap="round" fill="none" opacity="0.78"/>
+      <!-- Small gold knot & hanging tassel at ring attachment -->
+      <circle cx="10" cy="56" r="10" fill="url(#ropeGoldR)" stroke="#6e4a0d" stroke-width="1.2"/>
+      <path d="M7 66 L2 94 M10 66 L10 98 M13 66 L18 94" stroke="url(#ropeGoldR)" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
   </div>
 
   <!-- Center Wedding Ring + Attractive Caption -->
